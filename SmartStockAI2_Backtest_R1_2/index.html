@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424"><title>SmartStockAI 2.0｜非重疊歷史驗證 R1.2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>非重疊歷史選股驗證 R1.2</h1><p>每 20 個交易日取樣｜前 5／前 10｜MA60 風險曝險測試</p></div></header>
+<main class="wrap">
+<section class="card intro"><h2>本次驗證規則</h2>
+<div class="rules">
+<div><b>50 檔</b><span>固定研究股票池</span></div>
+<div><b>70%／30%</b><span>形成期／樣本外</span></div>
+<div><b>20 日</b><span>非重疊持有期間</span></div>
+<div><b>50%</b><span>低於 MA60 時股票曝險</span></div>
+</div>
+<p class="note">每 20 個大盤交易日取一個訊號，下一個大盤交易日收盤進場，第 20 個交易日收盤出場。另比較全額持有與低於 MA60 時降至 50% 股票曝險（其餘現金報酬以 0 計）。成本 0.585% 視為完整進出合計成本。形成期／樣本外依時間切分。</p>
+<button id="run">讀取既有資料並開始 R1.2 驗證</button>
+<div id="status" class="status">尚未開始。此工具只讀取既有行情資料，不會修改資料庫或模擬帳戶。</div>
+</section>
+<section class="card"><h2>資料讀取狀態</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>樣本外整體結果</h2><p id="splitInfo" class="note">尚未計算</p><div id="summary" class="metrics"></div></section>
+<section class="card"><h2>樣本外策略比較</h2>
+<div class="table-scroll"><table><thead><tr><th>策略</th><th>樣本數</th><th>勝率</th><th>平均報酬</th><th>中位報酬</th><th>超越大盤</th><th>最大回撤</th></tr></thead><tbody id="oos"></tbody></table></div>
+<p class="note">「低於 MA60 降曝險」只在訊號日收盤已低於 MA60 時，將該批股票報酬乘以 50%；剩餘 50% 視為現金、報酬 0。大盤比較採全額持有 TAIEX，並扣除相同成本。</p>
+</section>
+<section class="card"><h2>形成期策略比較</h2><div class="table-scroll"><table><thead><tr><th>策略</th><th>樣本數</th><th>勝率</th><th>平均報酬</th><th>中位報酬</th><th>超越大盤</th><th>最大回撤</th></tr></thead><tbody id="formation"></tbody></table></div></section>
+<section class="card"><h2>大盤環境分層</h2><div class="table-scroll"><table><thead><tr><th>環境</th><th>樣本數</th><th>前 5 全額</th><th>前 5 降曝險</th><th>前 10 全額</th><th>前 10 降曝險</th></tr></thead><tbody id="regimes"></tbody></table></div></section>
+<section class="card"><h2>樣本外月份穩定性</h2><div class="table-scroll"><table><thead><tr><th>月份</th><th>前 5 全額</th><th>前 5 降曝險</th><th>前 10 全額</th><th>前 10 降曝險</th><th>大盤</th></tr></thead><tbody id="monthly"></tbody></table></div></section>
+<section class="card"><h2>風險與限制</h2><div id="riskNotes" class="note">尚未計算</div><button id="csv" class="secondary" disabled>下載逐筆驗證 CSV</button></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.2｜不構成投資建議，不保證獲利。</footer>
+</main><script src="app.js"></script>
+</body></html>
