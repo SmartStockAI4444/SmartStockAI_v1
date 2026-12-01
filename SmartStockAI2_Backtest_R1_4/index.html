@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424"><title>SmartStockAI 2.0｜取樣起點敏感度測試 R1.4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>取樣起點敏感度測試 R1.4</h1><p>5 種取樣起點｜前 5／前 10／前 15｜非重疊 20 日持有</p></div></header>
+<main class="wrap">
+<section class="card intro"><h2>本次驗證規則</h2>
+<div class="rules">
+<div><b>50 檔</b><span>固定研究股票池</span></div>
+<div><b>5 組</b><span>不同取樣起點</span></div>
+<div><b>20 日</b><span>非重疊持有期間</span></div>
+<div><b>70%／30%</b><span>形成期／樣本外</span></div>
+</div>
+<p class="note">沿用 R1.3 的相對強度 25 分＋趨勢 25 分、50 檔股票池、0.585% 完整進出成本及下一交易日收盤進場。每組以不同的起始偏移（0、4、8、12、16 個 TAIEX 交易日）每隔 20 日取樣；每組獨立按時間切分 70%／30%。比較前 5、前 10、前 15 名。MA60 降曝險只作次要對照，不預設它有效。</p>
+<div class="warning">重要：5 組起點的持有區間可能互相重疊，因此不可把各組樣本合併當成獨立樣本。本頁只比較不同起點下的結果是否一致。</div>
+<button id="run">讀取既有資料並開始 R1.4 測試</button>
+<div id="status" class="status">尚未開始。只讀取既有資料，不修改行情資料庫或模擬帳戶。</div>
+</section>
+<section class="card"><h2>資料讀取狀態</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>五種取樣起點總覽</h2><p class="note">以下為五組樣本外結果的中位數，不是把五組交易合併後的績效。樣本數亦分組呈現。</p>
+<div class="table-scroll"><table><thead><tr><th>策略</th><th>樣本數中位數</th><th>勝率中位數</th><th>平均報酬中位數</th><th>超越大盤中位數</th><th>最大回撤中位數</th><th>平均報酬為正組數</th></tr></thead><tbody id="phaseSummary"></tbody></table></div></section>
+<section class="card"><h2>各取樣起點樣本外比較</h2><p class="note">每一列是一個獨立取樣起點；每組各自依訊號日期切分 70%／30%。樣本外少於 10 筆時標示「樣本偏少」。</p>
+<div class="table-scroll"><table><thead><tr><th>起點偏移</th><th>訊號總數</th><th>形成期</th><th>樣本外</th><th>前5平均</th><th>前10平均</th><th>前15平均</th><th>大盤平均</th></tr></thead><tbody id="phaseRows"></tbody></table></div></section>
+<section class="card"><h2>樣本外策略明細</h2><div class="table-scroll"><table><thead><tr><th>起點</th><th>策略</th><th>樣本數</th><th>勝率</th><th>平均報酬</th><th>中位報酬</th><th>超越大盤</th><th>期末累積</th><th>最大回撤</th></tr></thead><tbody id="detailRows"></tbody></table></div></section>
+<section class="card"><h2>MA60 降曝險次要對照</h2><p class="note">只有訊號日收盤低於 TAIEX MA60 時，該批股票曝險降至 50%，其餘 50% 現金報酬假設為 0。此項不是主要判斷依據。</p><div class="table-scroll"><table><thead><tr><th>起點</th><th>前5全額</th><th>前5降曝險</th><th>前10全額</th><th>前10降曝險</th><th>前15全額</th><th>前15降曝險</th></tr></thead><tbody id="riskRows"></tbody></table></div></section>
+<section class="card"><h2>研究判讀與限制</h2><div id="notes" class="note">尚未計算</div><button id="csv" class="secondary" disabled>下載 R1.4 逐筆 CSV</button></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.4｜不構成投資建議，不保證獲利。</footer>
+</main><script src="app.js"></script>
+</body></html>
