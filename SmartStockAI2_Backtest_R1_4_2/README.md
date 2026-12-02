@@ -1,6 +1,7 @@
-# SmartStockAI 2.0｜取樣起點敏感度測試 R1.4.1
+# SmartStockAI 2.0｜取樣起點敏感度測試 R1.4.2
 
 ## 本版修正
+- 修正績效統計讀取巢狀報酬欄位的錯誤，正確讀取前 5／前 10／前 15 名報酬。
 - 修正總覽樣本數中位數在空陣列時顯示 `NaN` 的問題，統一顯示「—」。
 - 新增有效起點組數（分母固定顯示為 5）及各組樣本外筆數診斷。
 - 各取樣起點列出訊號總數、形成期筆數、樣本外筆數與樣本狀態。
@@ -32,7 +33,7 @@
 - 不構成投資建議，不保證獲利。
 
 ## 手動部署
-請在 GitHub Repository `SmartStockAI_v1` 的 `main` 分支建立新資料夾 `SmartStockAI2_Backtest_R1_4_1`，將本 ZIP 中四個檔案上傳至該資料夾。不要覆蓋 R1.4 或其他版本。
+請在 GitHub Repository `SmartStockAI_v1` 的 `main` 分支建立新資料夾 `SmartStockAI2_Backtest_R1_4_2`，將本 ZIP 中四個檔案上傳至該資料夾。不要覆蓋 R1.4 或其他版本。
 
 測試網址：
-https://smartstockai4444.github.io/SmartStockAI_v1/SmartStockAI2_Backtest_R1_4_1/
+https://smartstockai4444.github.io/SmartStockAI_v1/SmartStockAI2_Backtest_R1_4_2/
