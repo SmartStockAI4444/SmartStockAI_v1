@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1424"><title>SmartStockAI 2.0｜跨市場環境穩定性驗證 R1.5</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>跨市場環境穩定性驗證 R1.5</h1><p>逐交易日訊號｜多頭、空頭、盤整分組｜樣本外檢驗</p></div></header>
+<main class="wrap">
+<section class="card"><h2>本次驗證規則</h2><div class="rules"><div><b>50 檔</b><span>固定研究股票池</span></div><div><b>每日</b><span>逐交易日產生訊號</span></div><div><b>20 日</b><span>前瞻持有期間</span></div><div><b>70%／30%</b><span>形成期／樣本外</span></div></div>
+<p>沿用 R1.4 的評分：相對大盤強度 25 分＋趨勢 25 分；每個 TAIEX 交易日收盤後排名，下一個 TAIEX 交易日收盤進場，持有 20 個 TAIEX 交易日；完整進出成本 0.585%。分別檢查前 5、前 10、前 15 名。</p>
+<p>市場環境以訊號日已知資料分類：多頭＝TAIEX 收盤高於 MA60 且 MA60 高於 20 個交易日前的 MA60；空頭＝收盤低於 MA60 且 MA60 低於 20 個交易日前的 MA60；其他情況歸為盤整。</p>
+<div class="warning"><b>重要：</b>每日訊號的 20 日持有區間會重疊，原始樣本數不等於獨立交易數。因此本頁同時列出逐日觀察結果，以及每隔 20 日抽取一次的非重疊檢查組；兩者都不能取代更長期間驗證。</div>
+<button id="run">讀取既有資料並開始 R1.5 驗證</button><div id="status" class="status">尚未開始。只讀取既有資料，不修改行情資料庫或模擬帳戶。</div></section>
+<section class="card"><h2>資料讀取與樣本診斷</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>樣本外整體結果</h2><div class="table-scroll"><table><thead><tr><th>策略</th><th>樣本數</th><th>勝率</th><th>平均報酬</th><th>中位報酬</th><th>超越大盤</th><th>平均大盤</th></tr></thead><tbody id="overall"></tbody></table></div></section>
+<section class="card"><h2>不同市場環境比較</h2><p class="muted">逐日訊號包含重疊持有區間；「每20日抽樣」欄位用於降低重疊，不代表統計上完全獨立。</p><div class="table-scroll"><table><thead><tr><th>環境</th><th>策略</th><th>逐日樣本</th><th>勝率</th><th>平均報酬</th><th>超越大盤</th><th>大盤平均</th><th>每20日樣本</th><th>抽樣平均</th></tr></thead><tbody id="regimes"></tbody></table></div></section>
+<section class="card"><h2>逐筆樣本外訊號</h2><div class="table-scroll"><table><thead><tr><th>訊號日</th><th>環境</th><th>前5</th><th>前10</th><th>前15</th><th>大盤</th></tr></thead><tbody id="details"></tbody></table></div><button id="csv" class="secondary" disabled>下載 R1.5 逐筆 CSV</button></section>
+<section class="card"><h2>研究限制與判讀</h2><ul><li>本版只讀取既有股票與 TAIEX 資料庫，不寫入任何資料。</li><li>每日訊號的 20 日報酬彼此重疊，逐日勝率與平均報酬是觀察統計，不可視為獨立交易績效。</li><li>每 20 日抽樣結果較少，僅作重疊敏感度檢查；若某環境樣本少於 10，標示為樣本偏少。</li><li>固定 50 檔股票池存在存活者偏差；使用未調整收盤價，未納入股利、除權息、滑價、漲跌停無法成交、停牌及現金利息。</li><li>市場環境分類只使用訊號日當時已知的 TAIEX 價格與均線，不使用未來資料。</li><li>結果不能保證未來獲利，不構成投資建議。</li></ul></section><footer>SmartStockAI 2.0 獨立研究模組 R1.5｜唯讀研究｜不保證獲利</footer></main><script src="app.js"></script></body></html>
