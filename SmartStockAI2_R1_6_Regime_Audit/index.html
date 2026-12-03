@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1424"><title>SmartStockAI 2.0｜市場環境歷史診斷 R1.6</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>市場環境歷史診斷 R1.6</h1><p>檢查空頭樣本在哪個期間出現｜不調整 R1.5 分類條件</p></div></header>
+<main class="wrap">
+<section class="card"><h2>本次診斷規則</h2><div class="rules"><div><b>36 個月</b><span>既有 TAIEX 資料</span></div><div><b>70%／30%</b><span>沿用 R1.5 日期切分</span></div><div><b>MA60</b><span>沿用原環境定義</span></div><div><b>唯讀</b><span>不修改任何資料</span></div></div>
+<p>本版只檢查大盤環境在整段歷史、形成期及樣本外期間的分布，不重新計算股票排名，也不改變 R1.5 的策略、股票池、持有期或成本。</p>
+<p><b>多頭：</b>訊號日收盤高於 MA60，且目前 MA60 高於 20 個交易日前的 MA60。<br><b>空頭：</b>訊號日收盤低於 MA60，且目前 MA60 低於 20 個交易日前的 MA60。<br><b>盤整：</b>其他情況。</p>
+<div class="warning"><b>重要：</b>這裡統計的是符合 R1.5 日期範圍的大盤交易日數，不是股票訊號筆數，也不是獨立交易數。若樣本外沒有空頭日，代表這段測試期間無法評估空頭策略表現。</div>
+<button id="run">唯讀讀取 TAIEX 並開始 R1.6 診斷</button><div id="status" class="status">尚未開始。只讀取既有 TAIEX 資料庫。</div></section>
+<section class="card"><h2>資料讀取狀態</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>歷史環境分布</h2><p class="muted">依 R1.5 相同可用訊號日期範圍統計，形成期與樣本外分開呈現。</p><div class="table-scroll"><table><thead><tr><th>期間</th><th>多頭日數</th><th>空頭日數</th><th>盤整日數</th><th>合計</th></tr></thead><tbody id="counts"></tbody></table></div></section>
+<section class="card"><h2>空頭區間清單</h2><p class="muted">列出符合 R1.5 嚴格空頭定義的連續區間；樣本外期間另行標記。</p><div class="table-scroll"><table><thead><tr><th>起始日</th><th>結束日</th><th>交易日數</th><th>所屬期間</th></tr></thead><tbody id="bear"></tbody></table></div></section>
+<section class="card"><h2>月度環境分布</h2><div class="table-scroll"><table><thead><tr><th>月份</th><th>多頭</th><th>空頭</th><th>盤整</th></tr></thead><tbody id="monthly"></tbody></table></div></section>
+<section class="card"><h2>研究判讀</h2><ul><li>若空頭只出現在形成期，R1.5 樣本外仍然沒有空頭績效證據。</li><li>若整段 2023-12 至 2026-11 都沒有空頭區間，應檢查資料範圍及分類定義，不可直接宣稱市場沒有跌勢。</li><li>不可為了增加空頭樣本而事後放寬 MA60 條件；若要研究較敏感的風險警示，必須另列為新定義並事先固定。</li><li>本版不計算或宣稱投資績效，不改寫股票行情資料或模擬帳戶。</li></ul></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.6｜唯讀診斷｜不保證獲利</footer></main><script src="app.js"></script></body></html>
