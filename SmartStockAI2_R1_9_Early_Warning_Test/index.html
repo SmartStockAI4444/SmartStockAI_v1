@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>SmartStockAI 2.0｜早期風險警訊研究 R1.9</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="hero"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>早期風險警訊研究 R1.9</h1><p>固定警訊條件｜檢查 MA60 空頭前的市場轉弱｜不調整 R1.5 評分</p></header>
+<main>
+<section class="card"><h2>本次研究規則</h2><div class="tiles"><div><b>50 檔</b><span>固定研究股票池</span></div><div><b>5 項</b><span>預先固定市場警訊</span></div><div><b>20 日</b><span>前瞻持有期間</span></div><div><b>0.585%</b><span>完整進出成本</span></div></div>
+<p>本版直接唯讀讀取既有股票行情與 TAIEX 資料庫。股票排名沿用 R1.5 的相對大盤強度 25 分＋趨勢 25 分，不改評分權重；訊號日收盤後計算，下一個 TAIEX 交易日收盤進場，第 20 個交易日收盤出場。</p>
+<h3>固定市場警訊（訊號日收盤可得）</h3><ol><li>TAIEX 5 日報酬 ≤ -3%</li><li>TAIEX 20 日報酬 ≤ -5%</li><li>收盤低於 MA20</li><li>MA20 低於 MA60</li><li>收盤較近 60 日最高收盤回落 ≥ 8%</li></ol>
+<p class="notice">警訊數 0–1、2、3 項以上分組；這些門檻是本次事前固定的研究假設，不是已證明有效的最佳參數。不可看完結果後再挑門檻。</p>
+<button id="run">唯讀讀取既有資料並開始 R1.9 研究</button><p id="status" class="status">尚未開始。只讀取既有資料，不修改行情、評分或模擬帳戶。</p></section>
+<section class="card"><h2>資料讀取與研究診斷</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>不同警訊程度的前瞻結果</h2><p class="muted">每列為訊號日的 20 日前瞻觀察；持有區間互相重疊，不等於獨立交易。</p><div class="tablewrap"><table><thead><tr><th>警訊數</th><th>訊號日</th><th>前5平均</th><th>前10平均</th><th>前15平均</th><th>大盤平均</th><th>大盤勝率</th></tr></thead><tbody id="tiers"><tr><td colspan="7">尚無結果</td></tr></tbody></table></div></section>
+<section class="card"><h2>個別警訊的前瞻結果</h2><div class="tablewrap"><table><thead><tr><th>警訊條件</th><th>觸發日</th><th>大盤平均</th><th>前5平均</th><th>前10平均</th><th>前15平均</th></tr></thead><tbody id="components"><tr><td colspan="6">尚無結果</td></tr></tbody></table></div></section>
+<section class="card"><h2>警訊與 MA60 空頭的時間關係</h2><div class="tablewrap"><table><thead><tr><th>統計項目</th><th>結果</th></tr></thead><tbody id="lead"><tr><td colspan="2">尚無結果</td></tr></tbody></table></div><p class="muted">MA60 空頭定義沿用 R1.5：訊號日收盤低於 MA60，且目前 MA60 低於前一段 60 日 MA60。警訊與空頭的先後關係只作歷史描述，不代表可預測未來。</p></section>
+<section class="card"><h2>研究限制</h2><ul><li>不使用未來資料計算警訊；報酬只在訊號日之後計算。</li><li>逐日訊號的 20 日持有區間互相重疊，樣本數不能當成獨立交易數。</li><li>這是歷史條件關聯研究，不是新樣本外驗證，也不代表風險警訊有效。</li><li>只使用既有 50 檔股票池，仍有存活者偏差；沒有歷史時點成分股資料。</li><li>本版不修改 R1.5 評分、不改 MA60 定義、不寫入任何資料庫。</li></ul><button id="export" disabled>下載 R1.9 研究明細 CSV</button></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.9｜唯讀診斷｜不保證獲利</footer></main><script src="app.js"></script></body></html>
