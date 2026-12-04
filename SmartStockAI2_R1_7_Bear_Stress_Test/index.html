@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1424">
+<title>SmartStockAI 2.0｜空頭市場壓力測試 R1.7</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>空頭市場壓力測試 R1.7</h1><p>沿用 R1.5 評分與 MA60 空頭定義｜檢查前 5／前 10／前 15 名</p></div></header>
+<main class="wrap">
+<section class="card"><h2>本次測試規則</h2>
+<div class="rules"><div><b>50 檔</b><span>固定研究股票池</span></div><div><b>MA60</b><span>沿用 R1.5 空頭定義</span></div><div><b>20 日</b><span>前瞻持有期間</span></div><div><b>0.585%</b><span>完整進出成本</span></div></div>
+<p>本版只挑出 R1.5 嚴格定義的歷史空頭訊號日，沿用原相對大盤強度 25 分＋趨勢 25 分排名，檢查前 5、前 10、前 15 名股票在訊號後的 20 個 TAIEX 交易日報酬。</p>
+<p><b>空頭定義：</b>訊號日 TAIEX 收盤低於 MA60，且訊號日 MA60 低於 20 個交易日前的 MA60。分類只使用訊號日已知資料。</p>
+<p><b>進出規則：</b>訊號日收盤後排名，下一個 TAIEX 交易日收盤進場，第 20 個 TAIEX 交易日收盤出場；股票組合與大盤基準均扣除 0.585% 成本。</p>
+<div class="warning"><b>重要：</b>這是歷史空頭壓力測試，不是新的樣本外驗證。逐日訊號的 20 日持有區間會重疊，因此逐日結果只作觀察；另提供 20 組不同起點的非重疊抽樣敏感度檢查。不可把重疊訊號當成獨立交易，也不可由此宣稱未來空頭有效。</div>
+<button id="run">唯讀讀取既有行情並開始 R1.7 測試</button><div id="status" class="status">尚未開始。只讀取既有股票及 TAIEX 資料庫。</div>
+</section>
+<section class="card"><h2>資料讀取與測試範圍</h2><pre id="diagnostics">尚未讀取</pre></section>
+<section class="card"><h2>歷史空頭逐日觀察</h2><p class="muted">各列只統計該策略具備完整前 N 名進出價格的訊號日。樣本重疊，不能視為獨立交易。</p><div class="table-scroll"><table><thead><tr><th>策略</th><th>有效訊號數</th><th>勝率</th><th>平均報酬</th><th>中位報酬</th><th>超越大盤比例</th><th>大盤平均</th></tr></thead><tbody id="overall"></tbody></table></div></section>
+<section class="card"><h2>非重疊抽樣敏感度</h2><p class="muted">以 20 個 TAIEX 交易日為間隔，建立 20 組不同起點的抽樣序列；每組內持有區間不重疊。表中呈現各組統計值的中位數，並列出可計算組數。若組數或每組樣本偏少，只能作初步檢查。</p><div class="table-scroll"><table><thead><tr><th>策略</th><th>有效組數／20</th><th>每組樣本中位數</th><th>勝率中位數</th><th>平均報酬中位數</th><th>超越大盤中位數</th><th>最大回撤中位數</th></tr></thead><tbody id="cohorts"></tbody></table></div></section>
+<section class="card"><h2>歷史空頭區間</h2><p class="muted">依連續 TAIEX 交易日列出空頭區間，並統計區間內有排名及完整報酬的訊號數。</p><div class="table-scroll"><table><thead><tr><th>起始日</th><th>結束日</th><th>空頭日數</th><th>有效排名日</th><th>前 5 完整樣本</th><th>前 10 完整樣本</th><th>前 15 完整樣本</th></tr></thead><tbody id="episodes"></tbody></table></div></section>
+<section class="card"><h2>空頭訊號明細</h2><p class="muted">可下載 CSV 留存檢查。報酬是訊號後下一個交易日收盤進場、20 個交易日後收盤出場的前瞻報酬。</p><div class="table-scroll"><table><thead><tr><th>訊號日</th><th>進場日</th><th>出場日</th><th>可排名股票數</th><th>前 5 報酬</th><th>前 10 報酬</th><th>前 15 報酬</th><th>大盤報酬</th></tr></thead><tbody id="details"></tbody></table></div><button id="csv" class="secondary" disabled>下載空頭測試 CSV</button></section>
+<section class="card"><h2>研究判讀限制</h2><ul><li>R1.7 沿用 R1.5 的股票池、相對大盤強度與趨勢評分、MA60 環境定義、20 日持有期及 0.585% 成本，不在本版調參。</li><li>歷史空頭訊號日不等於獨立交易；每日訊號的持有區間重疊，逐日勝率及平均報酬不可當成獨立樣本統計。</li><li>20 組非重疊抽樣是敏感度檢查，各組之間仍可能重疊，不能把 20 組合併成獨立樣本。</li><li>空頭樣本數若少，或前 N 名缺少完整進出價格，結果只能作探索性觀察。</li><li>固定 50 檔股票池存在存活者偏差；使用未調整收盤價，未納入股利、除權息、滑價、漲跌停無法成交、停牌及現金利息。</li><li>回測採用訊號日可得資訊及下一交易日收盤進場；仍是歷史模擬，不代表實際可成交或未來表現。</li><li>本版只讀取行情資料庫，不寫入行情資料或模擬帳戶，不構成投資建議，也不保證獲利。</li></ul></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.7｜空頭歷史壓力測試｜唯讀｜不保證獲利</footer>
+</main><script src="app.js"></script></body></html>
