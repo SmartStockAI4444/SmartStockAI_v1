@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1425">
+<title>SmartStockAI 2.0｜空頭選股失敗原因分析 R1.8</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>空頭選股失敗原因分析 R1.8</h1>
+  <p>個股報酬歸因｜拖累股票排行｜訊號日拆解｜沿用 R1.7 原始條件</p>
+</header>
+<main>
+<section class="panel">
+  <h2>本次分析規則</h2>
+  <div class="stats">
+    <div><b>R1.7 CSV</b><span>44 筆原始訊號</span></div>
+    <div><b>50 檔</b><span>原研究股票池</span></div>
+    <div><b>20 日</b><span>沿用持有期間</span></div>
+    <div><b>0.585%</b><span>每組合完整成本</span></div>
+  </div>
+  <p>本版不重新排名、不修改 MA60 空頭定義、不調整評分權重。使用 R1.7 CSV 中已選出的股票，再從既有股票行情資料庫讀取進出場收盤價，拆解每檔股票對組合報酬的影響。</p>
+  <div class="notice">注意：逐日訊號的 20 日持有期間互相重疊。所有逐日結果只作歸因觀察；不能把 44 筆當成 44 次獨立交易。</div>
+  <label class="filelabel" for="csvFile">選擇 R1.7 匯出的 CSV</label>
+  <input id="csvFile" type="file" accept=".csv,text/csv">
+  <button id="run" disabled>讀取既有行情並開始 R1.8 分析</button>
+  <p id="status" class="status">請先選擇 SmartStockAI2_R1_7_Bear_Stress_Test.csv。</p>
+</section>
+<section class="panel">
+  <h2>資料讀取與核對</h2><pre id="diagnostics">尚未讀取</pre>
+</section>
+<section class="panel">
+  <h2>組合報酬重算核對</h2>
+  <p class="muted">用個股進出場收盤價重算平均報酬，與 R1.7 CSV 原始組合報酬比較。差異過大時先停止解讀。</p>
+  <div class="tablewrap"><table><thead><tr><th>策略</th><th>CSV訊號</th><th>可重算</th><th>平均差異</th><th>核對狀態</th></tr></thead><tbody id="verify"></tbody></table></div>
+</section>
+<section class="panel">
+  <h2>個股拖累排行</h2>
+  <p class="muted">依各股被選入組合後的平均淨報酬排序。出現次數不同，請同時看樣本數，不可只看平均值。</p>
+  <div class="tablewrap"><table><thead><tr><th>股票代碼</th><th>入選次數</th><th>平均淨報酬</th><th>勝率</th><th>最差單次</th><th>虧損次數</th></tr></thead><tbody id="stocks"></tbody></table></div>
+</section>
+<section class="panel">
+  <h2>最差訊號日拆解</h2>
+  <p class="muted">顯示前 5／10／15 名組合表現最差的訊號日，以及當日組合中拖累最大的個股。</p>
+  <div class="tablewrap"><table><thead><tr><th>訊號日</th><th>策略</th><th>組合淨報酬</th><th>大盤淨報酬</th><th>主要拖累股票</th></tr></thead><tbody id="worst"></tbody></table></div>
+</section>
+<section class="panel">
+  <h2>選股重複度</h2>
+  <p class="muted">統計 44 筆訊號中，股票反覆入選的次數。高重複度代表逐日訊號高度相似，不能視為多次獨立發現。</p>
+  <div class="tablewrap"><table><thead><tr><th>股票代碼</th><th>前5入選</th><th>前10入選</th><th>前15入選</th></tr></thead><tbody id="repeat"></tbody></table></div>
+</section>
+<section class="panel">
+  <h2>研究判讀提醒</h2><ul id="notes"><li>完成分析後顯示。</li></ul>
+  <button id="export" disabled>下載個股歸因 CSV</button>
+</section>
+<footer>SmartStockAI 2.0 獨立研究模組 R1.8｜唯讀行情資料｜不保證獲利</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
