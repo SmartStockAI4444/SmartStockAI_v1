@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStockAI 2.0｜R2.0 非重疊驗證</title><link rel="stylesheet" href="style.css"></head>
+<body><header><small>SMARTSTOCKAI 2.0 · RESEARCH ONLY</small><h1>R2.0 非重疊樣本驗證</h1><p>沿用 R1.9 原始訊號與 20 日報酬，只排除持有期間重疊，不修改警訊門檻。</p></header>
+<main><section class="card"><h2>本次驗證規則</h2><div class="tiles"><div><b>20 日</b><span>沿用原持有期</span></div><div><b>非重疊</b><span>下一筆進場須晚於前筆出場</span></div><div><b>R1.9</b><span>固定五項警訊</span></div><div><b>唯讀</b><span>不連接、不修改資料庫</span></div></div>
+<p>請上傳 R1.9 下載的 CSV：<code>SmartStockAI2_R1_9_Early_Warning.csv</code></p>
+<label class="upload">選擇 R1.9 CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+<p id="status" class="status">尚未載入檔案。</p></section>
+<section class="card"><h2>資料檢查</h2><div id="diagnostic" class="panel">等待上傳 CSV。</div></section>
+<section class="card"><h2>非重疊整體結果</h2><div id="overall" class="panel">等待分析。</div></section>
+<section class="card"><h2>警訊數量分組</h2><div id="warnings" class="tablewrap">等待分析。</div></section>
+<section class="card"><h2>市場環境分組</h2><div id="regimes" class="tablewrap">等待分析。</div></section>
+<section class="card"><h2>非重疊觀察明細</h2><p class="muted">依訊號日期排序，保留第一筆；下一筆進場日期必須晚於前一筆出場日期。此規則只用來降低 20 日持有期間重疊，不代表獨立隨機樣本。</p><div id="details" class="tablewrap">等待分析。</div><button id="download" disabled>下載非重疊明細 CSV</button></section>
+<section class="card"><h2>研究限制</h2><ul><li>本版只使用 R1.9 CSV 已提供的 20 日前瞻報酬；不會把回看用的 TAIEX 5 日／20 日報酬誤當成未來報酬。</li><li>CSV 沒有股票組合的 5 日及 10 日前瞻報酬，因此本版不計算 5／10 日結果。</li><li>非重疊樣本數會大幅減少，分組樣本可能很少；小樣本只作觀察，不宣稱統計顯著。</li><li>沿用固定 50 檔股票池，仍有存活者偏差；本版不調整 R1.5 評分、MA60 定義或原始資料。</li></ul></section>
+<footer>SmartStockAI 2.0 R2.0｜獨立研究模組｜不保證獲利</footer></main><script src="app.js"></script></body></html>
