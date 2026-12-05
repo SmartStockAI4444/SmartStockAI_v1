@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStockAI 2.0｜R2.1 警訊歸因研究</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>R2.1 警訊歸因研究</h1>
+  <p>沿用 R1.9 固定警訊與 R2.0 非重疊樣本；比較警訊分組、個股組合與大盤報酬，不調整門檻或評分。</p>
+</header>
+<main>
+<section class="card">
+  <h2>研究規則</h2>
+  <div class="tiles">
+    <div><b>R2.0 CSV</b><small>使用原始 27 筆觀察</small></div>
+    <div><b>20 日</b><small>沿用原持有期</small></div>
+    <div><b>0.585%</b><small>沿用既有成本口徑</small></div>
+    <div><b>唯讀</b><small>不寫入任何資料庫</small></div>
+  </div>
+  <p>請選擇 R2.0 匯出的 <code>SmartStockAI2_R2_0_NonOverlap.csv</code>。本工具只讀取 CSV，不連接行情資料庫、不修改股票池、評分或模擬帳戶。</p>
+  <label class="upload">選擇 R2.0 CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+  <div id="status" class="status">尚未載入資料。</div>
+</section>
+
+<section class="card">
+  <h2>資料完整性</h2>
+  <div id="integrity" class="panel muted">等待 CSV 載入。</div>
+</section>
+
+<section class="card">
+  <h2>不同警訊程度的前瞻結果</h2>
+  <p class="note">報酬率使用 CSV 原欄位；平均值是觀察期平均，不代表獨立交易的統計顯著性。</p>
+  <div class="table-wrap"><table id="groupTable"><thead><tr><th>警訊分組</th><th>樣本數</th><th>多頭／盤整／空頭</th><th>前5名</th><th>前10名</th><th>前15名</th><th>TAIEX</th></tr></thead><tbody><tr><td colspan="7">等待 CSV 載入。</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>個股組合相對大盤</h2>
+  <p class="note">超額報酬＝個股組合報酬－同筆觀察的 TAIEX 報酬；只作描述性比較。</p>
+  <div class="table-wrap"><table id="excessTable"><thead><tr><th>警訊分組</th><th>前5名超額</th><th>前10名超額</th><th>前15名超額</th><th>前5名正報酬筆數</th></tr></thead><tbody><tr><td colspan="5">等待 CSV 載入。</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>警訊項目出現次數</h2>
+  <p class="note">依 warning_flags 逐筆拆解；空白代表沒有警訊。項目名稱沿用 CSV 內容。</p>
+  <div id="flags" class="panel muted">等待 CSV 載入。</div>
+</section>
+
+<section class="card">
+  <h2>研究判讀與限制</h2>
+  <ul>
+    <li>分組樣本數太少時，不應比較成穩定的勝率或預測能力。</li>
+    <li>20 日持有區間即使經非重疊處理，仍不等於所有市場狀態都獨立、均衡抽樣。</li>
+    <li>警訊分組可能與多頭、盤整、空頭環境高度相關；需避免把市場環境差異誤認為警訊因果效果。</li>
+    <li>本工具不重新排名、不重算警訊、不尋找最佳門檻，也不宣稱預測有效。</li>
+  </ul>
+  <button id="download" disabled>下載 R2.1 歸因摘要 CSV</button>
+</section>
+<footer>SmartStockAI 2.0 獨立研究模組 R2.1｜唯讀分析｜不保證獲利</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
