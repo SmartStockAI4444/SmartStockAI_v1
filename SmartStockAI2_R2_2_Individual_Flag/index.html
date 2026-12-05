@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartStockAI 2.0｜R2.2 個別警訊貢獻</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>R2.2 個別警訊貢獻分析</h1><p>逐項比較警訊出現與未出現時的組合報酬、超額報酬及負報酬比例；沿用 R1.9 固定條件，不調整門檻。</p></header>
+<main>
+<section class="card"><h2>研究規則</h2><div class="tiles"><div><b>R2.0 CSV</b><small>27 筆非重疊觀察</small></div><div><b>5 項</b><small>逐項有／無比較</small></div><div><b>20 日</b><small>原持有期間</small></div><div><b>唯讀</b><small>不連接資料庫</small></div></div>
+<p>請選擇原始檔 <code>SmartStockAI2_R2_0_NonOverlap.csv</code>。本頁依 CSV 的 warning_flags 欄位拆解五項警訊，分別比較有該警訊與沒有該警訊的觀察。</p>
+<label class="upload">選擇 R2.0 CSV<input id="file" type="file" accept=".csv,text/csv"></label><div id="status" class="status">尚未載入資料。</div></section>
+<section class="card"><h2>資料完整性</h2><div id="integrity" class="panel muted">等待 CSV 載入。</div></section>
+<section class="card"><h2>個別警訊比較</h2><p class="note">報酬為 CSV 原始淨報酬；超額報酬＝同筆組合報酬－TAIEX_net_return。負報酬比例以組合淨報酬小於 0 計算。</p><div id="results"></div></section>
+<section class="card"><h2>市場環境分布</h2><p class="note">用來檢查警訊是否只是與市場環境高度重疊；不代表因果關係。</p><div id="regimes"></div></section>
+<section class="card"><h2>研究限制</h2><ul><li>27 筆觀察很少；警訊出現次數最低只有 2 筆，統計極不穩定。</li><li>有／無警訊兩組可能處於不同市場環境，不能直接解讀為警訊造成報酬差異。</li><li>20 日報酬是原始觀察口徑；即使非重疊，也不等於跨市場狀態的均衡抽樣。</li><li>本版不重新排名、不重算警訊、不搜尋最佳門檻、不修改 R1.5 評分或模擬帳戶。</li></ul><button id="download" disabled>下載 R2.2 個別警訊比較 CSV</button></section>
+<footer>SmartStockAI 2.0 獨立研究模組 R2.2｜唯讀分析｜不保證獲利</footer></main><script src="app.js"></script></body></html>
