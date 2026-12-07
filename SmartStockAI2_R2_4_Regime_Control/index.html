@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStockAI 2.0｜R2.4 市場環境控制研究</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>R2.4 市場環境控制研究</h1><p>在相同市場環境內比較警訊組合報酬｜檢查共同樣本與可比較性｜不調整 R1.5 評分或 R1.9 警訊門檻</p></header>
+<main>
+<section class="card"><h2>本次研究規則</h2><div class="tiles"><div><b>27 筆</b><span>沿用 R2.0 非重疊觀察</span></div><div><b>3 種</b><span>多頭／盤整／空頭</span></div><div><b>4 組</b><span>MA20×MA60 與 DD60</span></div><div><b>唯讀</b><span>不連接、不修改資料庫</span></div></div><p>請選擇 R2.0 匯出的 <code>SmartStockAI2_R2_0_NonOverlap.csv</code>。本頁只讀取 CSV，不連接行情資料庫、不修改股票池、評分或模擬帳戶。</p><label class="file-button">選擇 R2.0 CSV<input id="file" type="file" accept=".csv,text/csv"></label><p id="status" class="status">尚未載入。請選擇 R2.0 非重疊 CSV。</p></section>
+<section id="results" hidden>
+<section class="card"><h2>資料完整性</h2><pre id="quality"></pre></section>
+<section class="card"><h2>市場環境 × 警訊組合分布</h2><p class="muted">先檢查各組是否在同一市場環境內都有足夠觀察，避免把多頭與空頭差異誤認為警訊效果。</p><div class="table-wrap" id="distribution"></div></section>
+<section class="card"><h2>同一市場環境內的報酬比較</h2><p class="muted">依前 5／前 10／前 15 名組合，分別列出四種警訊組合在多頭、盤整、空頭的樣本數、平均報酬及超額報酬。</p><div id="stratified"></div></section>
+<section class="card"><h2>共同樣本檢查</h2><p class="muted">只有在同一市場環境中，對照組與警訊組都有足夠樣本，才列為可比較。預設每組至少 5 筆；未達門檻只作描述，不計算整體調整效果。</p><div id="support"></div><pre id="supportNote"></pre></section>
+<section class="card"><h2>研究判讀</h2><div id="interpretation"></div><button id="download" disabled>下載 R2.4 研究摘要 CSV</button></section>
+</section>
+<footer>SmartStockAI 2.0 獨立研究模組 R2.4｜唯讀診斷｜不保證獲利</footer>
+</main><script src="app.js"></script>
+</body></html>
