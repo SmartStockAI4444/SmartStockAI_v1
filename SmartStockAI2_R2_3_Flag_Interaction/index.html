@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1729"><title>SmartStockAI 2.0｜R2.3 警訊交叉研究</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>R2.3 警訊交叉研究</h1><p>檢查 MA20 低於 MA60 與 DD60 同時出現時的組合報酬，並同時檢視市場環境分布。不調整 R1.5 評分或警訊門檻。</p></header>
+<main>
+<section class="card"><h2>本次研究規則</h2><div class="tiles"><div><b>27 筆</b><span>R2.0 非重疊觀察</span></div><div><b>4 組</b><span>兩項警訊交叉分類</span></div><div><b>20 日</b><span>沿用原持有期間</span></div><div><b>0.585%</b><span>沿用原始成本口徑</span></div></div>
+<p>請選擇 R2.0 匯出的 <code>SmartStockAI2_R2_0_NonOverlap.csv</code>。本頁只讀取 CSV，不連接行情資料庫、不修改股票池、評分或模擬帳戶。</p>
+<label class="upload">選擇 R2.0 CSV<input id="file" type="file" accept=".csv,text/csv"></label><p id="status" class="muted">尚未載入。請選擇原始 CSV。</p></section>
+<div id="results" hidden>
+<section class="card"><h2>資料完整性</h2><div id="quality" class="inset"></div></section>
+<section class="card"><h2>四種警訊組合</h2><p class="muted">分類依 CSV 的 warning_flags 欄位：只看 ma20ma60 與 dd60 兩項。</p><div id="counts" class="table-wrap"></div></section>
+<section class="card"><h2>各組合報酬比較</h2><p class="muted">報酬使用 CSV 原始 top5／top10／top15_net_return；超額報酬＝組合報酬－同筆觀察的 TAIEX_net_return。負報酬比例以組合淨報酬小於 0 計算。</p><div id="returns"></div></section>
+<section class="card"><h2>市場環境分布</h2><p class="muted">用來辨識警訊組別是否集中在多頭、盤整或空頭，避免把市場環境差異誤認為警訊效果。</p><div id="regimes" class="table-wrap"></div></section>
+<section class="card"><h2>逐筆觀察明細</h2><div id="detail" class="table-wrap"></div></section>
+<section class="card"><h2>研究限制與判讀</h2><ul><li>僅 27 筆非重疊觀察；單一組別若只有 1～4 筆，統計非常不穩定。</li><li>分組並非隨機；警訊可能與市場環境高度相關，組間差異不代表警訊的因果效果。</li><li>本研究是歷史條件描述，不是樣本外驗證，也不代表警訊能預測未來。</li><li>不重新排名、不調整警訊門檻、不修改 R1.5 評分、不寫入任何資料庫。</li></ul><p id="conclusion" class="inset"></p><button id="download" class="secondary">下載 R2.3 交叉研究摘要 CSV</button></section>
+</div>
+<footer>SmartStockAI 2.0 獨立研究模組 R2.3｜唯讀分析｜不保證獲利</footer>
+</main><script src="app.js"></script></body></html>
