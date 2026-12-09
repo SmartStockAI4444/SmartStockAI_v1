@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStockAI 2.0｜R2.6 非重疊樣本累積</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>R2.6 非重疊樣本累積與品質稽核</h1>
+  <p>合併多次 R2.0 CSV｜排除重複與衝突｜檢查持有區間重疊｜不調整評分或警訊門檻</p>
+</header>
+<main>
+<section class="card">
+  <h2>本次研究規則</h2>
+  <div class="stats">
+    <div><strong>多檔 CSV</strong><span>可合併不同時間匯出</span></div>
+    <div><strong>signal_date</strong><span>觀察唯一鍵</span></div>
+    <div><strong>20 日</strong><span>沿用原持有期</span></div>
+    <div><strong>唯讀</strong><span>不連線、不改資料庫</span></div>
+  </div>
+  <p>請選擇 R2.0 匯出的 <code>SmartStockAI2_R2_0_NonOverlap.csv</code>。可一次選擇多個檔案；若只有目前版本，也可先選單一 CSV 建立基準紀錄。</p>
+  <label class="file-button">選擇 R2.0 CSV（可多選）<input id="files" type="file" accept=".csv,text/csv" multiple></label>
+  <p id="status" class="status">尚未載入資料。</p>
+</section>
+<div id="results" hidden>
+<section class="card">
+  <h2>資料品質總覽</h2>
+  <pre id="quality" class="well"></pre>
+</section>
+<section class="card">
+  <h2>市場環境樣本累積</h2>
+  <p class="muted">以下以「訊號觀察筆數」計算，不代表彼此完全獨立的統計樣本。</p>
+  <div id="regime"></div>
+</section>
+<section class="card">
+  <h2>警訊組合 × 市場環境</h2>
+  <div id="groups"></div>
+</section>
+<section class="card">
+  <h2>報酬描述統計</h2>
+  <p class="muted">僅呈現乾淨非重疊樣本的原始描述統計；樣本少於 5 筆標示「樣本不足」。超額報酬為組合淨報酬減 TAIEX_net_return。</p>
+  <div id="returns"></div>
+</section>
+<section class="card">
+  <h2>稽核明細</h2>
+  <div id="audit"></div>
+  <div class="actions">
+    <button id="downloadClean" disabled>下載乾淨樣本 CSV</button>
+    <button id="downloadAudit" disabled class="secondary">下載稽核明細 CSV</button>
+  </div>
+</section>
+<section class="card">
+  <h2>研究判讀與限制</h2>
+  <div id="interpretation"></div>
+</section>
+</div>
+<footer>SmartStockAI 2.0 獨立研究模組 R2.6｜唯讀稽核｜不保證獲利</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
