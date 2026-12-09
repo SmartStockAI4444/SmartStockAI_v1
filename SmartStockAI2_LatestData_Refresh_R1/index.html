@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1728">
+<title>SmartStockAI 2.0｜最新行情補充</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>最新行情補充模組 R1</h1>
+  <p>只更新目前月份的股票與 TAIEX 行情｜不碰交易帳戶、不重算評分</p>
+</header>
+<main>
+  <section class="card">
+    <h2>執行前檢查</h2>
+    <ul>
+      <li>必須在原 SmartStockAI_v1 GitHub Pages 網址的同一網域開啟。</li>
+      <li>只寫入既有的 <code>SmartStockAI_MarketData</code>／<code>months</code>，以及 <code>SmartStockAI2_Research</code>／<code>market</code>。</li>
+      <li>只更新本月 key；其他月份、紙上帳戶、交易紀錄與評分設定不修改。</li>
+    </ul>
+    <div id="dbStatus" class="status">正在檢查資料庫…</div>
+    <button id="start" disabled>補充本月最新行情</button>
+    <button id="stop" class="secondary" disabled>停止</button>
+    <div class="meter"><div id="bar"></div></div>
+    <div id="progress" class="muted">尚未開始</div>
+  </section>
+  <section class="card">
+    <h2>補充結果</h2>
+    <div id="result" class="status">等待執行。</div>
+    <div id="details"></div>
+  </section>
+  <section class="card note">
+    <h2>重要限制</h2>
+    <p>這個模組只補目前月份的日資料，不會補回歷史缺漏月份，也不會自動執行 R1.9。若 TWSE 尚未公布當日資料，該筆不會被自行推算。</p>
+    <p>完成後請回到原研究頁重新整理，再檢查資料讀取診斷中的最新日期與有效交易日數。</p>
+  </section>
+</main>
+<footer>SmartStockAI 2.0｜獨立行情補充工具｜唯讀帳戶資料</footer>
+<script src="app.js"></script>
+</body>
+</html>
