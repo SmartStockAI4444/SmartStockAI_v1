@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081525"><title>SmartStockAI 2.0｜R1.10 非重疊警訊事件研究</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>R1.10 非重疊警訊事件研究</h1><p>把 R1.9 連續警訊整理成事件，排除 20 個交易日持有區間重疊</p></header>
+<main>
+<section class="card">
+<h2>本次研究規則</h2>
+<div class="tiles"><div><b>警訊門檻</b><span>同一訊號日 ≥2 項</span></div><div><b>事件定義</b><span>連續警訊區間的第一日</span></div><div><b>持有期間</b><span>下一交易日進場，第 20 日出場</span></div><div><b>重疊處理</b><span>前一事件出場後才接受下一事件</span></div></div>
+<p class="note">本工具只分析 R1.9 匯出的 CSV，不連線、不讀寫 IndexedDB，不修改股票資料、評分權重或交易帳戶。</p>
+<h3>匯入 R1.9 研究明細 CSV</h3>
+<p>請選擇 <code>SmartStockAI2_R1_9_Early_Warning.csv</code>。可使用手機下載資料夾中的檔案。</p>
+<input id="file" type="file" accept=".csv,text/csv">
+<div id="status" class="status">尚未匯入檔案。</div>
+</section>
+<section class="card"><h2>資料品質與事件整理</h2><div id="quality" class="panel">等待匯入 R1.9 CSV。</div></section>
+<section class="card"><h2>研究摘要</h2><div id="summary" class="panel">匯入後顯示。</div></section>
+<section class="card"><h2>非重疊事件明細</h2><div class="scroll"><table><thead><tr><th>事件</th><th>訊號日</th><th>進場日</th><th>出場日</th><th>警訊數</th><th>環境</th><th>前5名</th><th>前10名</th><th>前15名</th><th>大盤</th></tr></thead><tbody id="events"><tr><td colspan="10">等待匯入。</td></tr></tbody></table></div></section>
+<section class="card"><h2>排除與限制</h2><div id="excluded" class="panel">匯入後顯示。</div><button id="download" disabled>下載 R1.10 非重疊事件 CSV</button></section>
+<footer>SmartStockAI 2.0｜R1.10 獨立研究工具｜唯讀分析｜不保證獲利</footer>
+</main><script src="app.js"></script></body></html>
