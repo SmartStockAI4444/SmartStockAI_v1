@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091729">
+<title>SmartStockAI 2.0｜R1.11 極端報酬敏感度檢查</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>R1.11 極端報酬敏感度檢查</h1>
+  <p>檢查 R1.10 非重疊事件的平均報酬，是否過度依賴少數極端正報酬事件。</p>
+</header>
+<main>
+  <section class="card">
+    <h2>本次研究規則</h2>
+    <div class="tiles">
+      <div class="tile"><b>原始樣本</b><span>保留全部事件</span></div>
+      <div class="tile"><b>排除最高 1 筆</b><span>各組合獨立排序</span></div>
+      <div class="tile"><b>排除最高 2 筆</b><span>各組合獨立排序</span></div>
+      <div class="tile"><b>大盤對照</b><span>同步排除相同事件</span></div>
+    </div>
+    <p class="note">排除最高報酬事件只用來做敏感度檢查，不代表這些事件在事前可以被辨識或合理刪除。不得用本結果回頭調整 R1.5 評分權重或 R1.9 警訊門檻。</p>
+    <label class="upload">
+      <span>選擇 R1.10 非重疊事件 CSV</span>
+      <input id="file" type="file" accept=".csv,text/csv">
+    </label>
+    <div id="status" class="status">等待匯入 R1.10 CSV。</div>
+  </section>
+
+  <section class="card">
+    <h2>資料品質檢查</h2>
+    <div id="quality" class="panel muted">尚未載入資料。</div>
+  </section>
+
+  <section class="card">
+    <h2>極端報酬敏感度</h2>
+    <p class="sub">各策略依自身報酬由高至低排序；排除該策略最高 1 或 2 筆事件時，TAIEX 同步排除相同事件，以維持配對比較。</p>
+    <div id="sensitivity" class="table-wrap"><p class="muted">尚未載入資料。</p></div>
+  </section>
+
+  <section class="card">
+    <h2>市場環境分組</h2>
+    <p class="sub">僅呈現原始 14 筆樣本的描述統計。空頭樣本不足，不能據此推論空頭環境效果。</p>
+    <div id="regimes" class="table-wrap"><p class="muted">尚未載入資料。</p></div>
+  </section>
+
+  <section class="card">
+    <h2>逐筆排除明細</h2>
+    <div id="excluded" class="table-wrap"><p class="muted">尚未載入資料。</p></div>
+    <button id="download" class="secondary" disabled>下載 R1.11 稽核摘要 CSV</button>
+  </section>
+
+  <section class="card">
+    <h2>研究判讀與限制</h2>
+    <div id="interpretation" class="panel muted">匯入資料後產生。</div>
+    <ul class="limits">
+      <li>本工具只分析 R1.10 CSV 已提供的報酬欄位，不重新抓取股價。</li>
+      <li>報酬率的價格來源、交易成本及除權息處理，仍須回到原始行情與計算程式核對。</li>
+      <li>14 筆事件樣本很少，且市場環境分布不均；此分析不是統計顯著性檢定。</li>
+      <li>排除極端值是事後壓力測試，不是可直接採用的交易規則。</li>
+    </ul>
+  </section>
+</main>
+<footer>SmartStockAI 2.0｜R1.11 獨立研究模組｜唯讀分析｜不保證獲利</footer>
+<script src="app.js"></script>
+</body>
+</html>
