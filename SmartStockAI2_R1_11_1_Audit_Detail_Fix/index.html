@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091729">
+<title>SmartStockAI 2.0｜R1.11.1 稽核明細修正</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>R1.11.1 稽核明細修正</h1>
+  <p>保留 R1.11 原敏感度計算；補上排除情境欄位，避免把不同情境的同一事件誤看成重複資料。</p>
+</header>
+<main>
+<section class="card">
+  <h2>修正說明</h2>
+  <div class="panel">
+    <p>同一事件可能同時出現在「排除最高 1 筆」與「排除最高 2 筆」兩種情境。這是兩個不同的壓力測試，不是重複納入統計。</p>
+    <p>R1.11 原始敏感度平均數、中位數及配對大盤計算規則不變。本版只在逐筆明細及匯出 CSV 加上「排除情境」，不修改 R1.5 評分、R1.9 警訊或任何資料庫。</p>
+  </div>
+  <label class="upload"><span>選擇 R1.10 非重疊事件 CSV</span><input id="file" type="file" accept=".csv,text/csv"></label>
+  <div id="status" class="status">等待匯入 R1.10 CSV。</div>
+</section>
+<section class="card"><h2>資料品質檢查</h2><div id="quality" class="panel muted">尚未載入資料。</div></section>
+<section class="card"><h2>極端報酬敏感度</h2><p class="sub">依各策略自身報酬排序；排除事件時，TAIEX 同步排除相同事件。</p><div id="sensitivity" class="table-wrap"><p class="muted">尚未載入資料。</p></div></section>
+<section class="card"><h2>逐筆排除明細（含情境）</h2><p class="sub">同一事件在不同排除情境中會分列，請以「組合＋排除情境＋排除排名」辨識。</p><div id="excluded" class="table-wrap"><p class="muted">尚未載入資料。</p></div><button id="download" disabled>下載 R1.11.1 稽核摘要 CSV</button></section>
+<section class="card"><h2>研究判讀與限制</h2><div id="interpretation" class="panel muted">匯入資料後產生。</div><ul><li>本工具只分析輸入 CSV 已提供的報酬欄位，不重新抓取股價。</li><li>排除極端值是事後壓力測試，不代表事前可辨識。</li><li>14 筆事件樣本很少，且市場環境分布不均；不能宣稱統計顯著或穩定獲利。</li></ul></section>
+</main>
+<footer>SmartStockAI 2.0｜R1.11.1 獨立稽核明細修正版｜唯讀分析｜不保證獲利</footer>
+<script src="app.js"></script>
+</body></html>
