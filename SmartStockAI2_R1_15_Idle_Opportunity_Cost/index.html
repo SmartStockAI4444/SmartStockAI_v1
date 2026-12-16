@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1.15 空手機會成本驗證</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+<h1>R1.15 空手機會成本驗證</h1>
+<p>匯入 R1.10 事件 CSV 與 TAIEX 每日收盤 CSV，比較現金空手與空手期間持有大盤的差異。</p></header>
+<main>
+<section class="card"><h2>研究規則</h2>
+<ul><li>原始策略：納入全部非重疊事件。</li><li>多頭限定：只納入市場環境為多頭的事件。</li><li>現金策略：事件外持有現金，現金報酬假設 0%。</li><li>大盤替代策略：只在策略空手期間持有 TAIEX；事件期間仍採事件報酬。</li><li>大盤基準：全期間持有 TAIEX。</li></ul>
+<div class="notice">重要：事件 CSV 只有整段持有報酬，沒有事件內每日股票組合價格。因此事件報酬只在出場日入帳，事件內最大回撤無法精確計算。TAIEX 日資料只用於空手期間，不會補造事件內股價。</div></section>
+<section class="card"><h2>1. 匯入 R1.10 原始事件 CSV</h2><input id="events" type="file" accept=".csv,text/csv"><p id="eventStatus" class="status">尚未匯入</p></section>
+<section class="card"><h2>2. 匯入 TAIEX 每日收盤 CSV</h2><input id="index" type="file" accept=".csv,text/csv"><p class="hint">需要涵蓋事件資料期間的每日交易日資料。欄位需包含日期及收盤指數；支援常見欄名：日期/date/trade_date、收盤指數/收盤/close/收盤價。</p><p id="indexStatus" class="status">尚未匯入</p></section>
+<section class="card"><h2>3. 模擬設定</h2><label>起始資金（元） <input id="capital" type="number" min="1" value="100000"></label><button id="run" disabled>執行空手機會成本分析</button><p id="runStatus" class="status"></p></section>
+<section id="results" hidden>
+<section class="card"><h2>資料品質</h2><div id="quality"></div></section>
+<section class="card"><h2>策略結果比較</h2><div class="tablewrap"><table id="summary"></table></div></section>
+<section class="card"><h2>空手期間機會成本</h2><div id="idle"></div></section>
+<section class="card"><h2>資產曲線（事件結束日／每日大盤）</h2><canvas id="chart" height="260"></canvas><p class="hint">曲線為事件結束日更新策略資產，空手替代策略依 TAIEX 每日報酬更新；不是事件內每日市值曲線。</p></section>
+<section class="card"><h2>事件與空手區間明細</h2><div class="tablewrap"><table id="details"></table></div></section>
+<section class="card"><button id="download">下載 R1.15 分析 CSV</button></section>
+</section>
+<section class="card"><h2>研究限制</h2><ul><li>事件樣本僅14筆，市場環境分布不均衡。</li><li>空手期間 TAIEX 報酬是替代基準，不代表實際可無成本切換。</li><li>未計交易成本、滑價、稅費、股息、融資及資金限制。</li><li>事件期間最大回撤缺少每日股票組合價格，不能當作完整最大回撤。</li><li>若 TAIEX 資料未涵蓋全部交易日，會顯示缺漏並停止分析，避免錯算。</li></ul></section>
+</main><script src="app.js"></script></body></html>
