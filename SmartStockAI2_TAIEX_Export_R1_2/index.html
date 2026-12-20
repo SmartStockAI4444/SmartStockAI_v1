@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081323">
+<title>SmartStockAI 2.0｜TAIEX CSV 匯出工具 R1.2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div>
+  <h1>TAIEX 歷史資料匯出工具</h1>
+  <p>R1.2｜唯讀讀取 SmartStockAI2_Research，不重新下載、不修改原始資料。</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>第一步：讀取已保存資料</h2>
+    <p>請在曾經下載並保存36個月 TAIEX 資料的同一個瀏覽器、同一個網域中開啟本工具。工具會讀取資料庫 <b>SmartStockAI2_Research</b>，資料表 <b>market</b>，只讀取 TAIEX_ 開頭的月份資料。</p>
+    <button id="readBtn">讀取已保存的 TAIEX 資料</button>
+    <div id="status" class="status">尚未讀取。請按上方按鈕。</div>
+  </section>
+  <section class="panel">
+    <h2>第二步：資料完整性</h2>
+    <div id="audit" class="audit">尚未讀取資料。</div>
+    <div class="tableWrap"><table><thead><tr><th>項目</th><th>讀取結果</th></tr></thead><tbody id="checks"><tr><td colspan="2">等待讀取</td></tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>第三步：匯出 CSV</h2>
+    <p>匯出欄位：日期、開盤、最高、最低、收盤。日期使用西元 YYYY-MM-DD，價格保留原始數值。</p>
+    <button id="exportBtn" disabled>匯出全部 TAIEX 每日資料 CSV</button>
+    <p class="hint">匯出後的檔案可提供給 SmartStockAI R1.15 空手機會成本驗證使用。</p>
+  </section>
+  <section class="panel">
+    <h2>最近10筆資料預覽</h2>
+    <div class="tableWrap"><table><thead><tr><th>日期</th><th>開盤</th><th>最高</th><th>最低</th><th>收盤</th></tr></thead><tbody id="recent"><tr><td colspan="5">尚無資料</td></tr></tbody></table></div>
+  </section>
+  <section class="panel warning">
+    <h2>安全與使用限制</h2>
+    <ul>
+      <li>本工具只讀取既有 IndexedDB，不建立或更新資料庫、不寫入任何資料。</li>
+      <li>不會呼叫 TWSE、不會重新下載資料，也不會修改 SmartStockAI_MarketData。</li>
+      <li>若顯示找不到資料，請確認使用原本保存資料的同一瀏覽器與 GitHub Pages 網域。</li>
+      <li>匯出前會依日期排序並去除重複日期；若同一日期出現不同收盤值，會停止匯出並提示。</li>
+    </ul>
+  </section>
+</main>
+<footer>SmartStockAI 2.0｜TAIEX 唯讀匯出工具｜不連接券商、不下單</footer>
+<script src="app.js?v=1.2"></script>
+</body></html>
