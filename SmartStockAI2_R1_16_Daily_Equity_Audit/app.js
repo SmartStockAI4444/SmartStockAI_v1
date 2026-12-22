@@ -57,8 +57,8 @@ function run(){
   results.push({name:st.name,count:selected.length,end:dayCapital,total:dayCapital/cap-1,dd:maxObservedDD,idleDays,idleReturn:idleFactor-1,curve,used,ddLabel:"事件階梯可觀測回撤"});
  }
  const full= indexRows;
- const fullBuy=cap*full.at(-1).close/full[0].close-1;
- const samePeriodBuy=cap*ix.at(-1).close/ix[0].close-1;
+ const fullBuy=full.at(-1).close/full[0].close-1;
+ const samePeriodBuy=ix.at(-1).close/ix[0].close-1;
  const fullCurve=full.map(x=>cap*x.close/full[0].close);
  const sameCurve=ix.map(x=>cap*x.close/ix[0].close);
  const legacyTAIEX=ix.at(-1).close/ix[0].close-1;
