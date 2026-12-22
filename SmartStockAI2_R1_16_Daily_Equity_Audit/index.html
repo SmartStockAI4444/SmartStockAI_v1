@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartStockAI 2.0｜R1.16 每日資產曲線與報酬稽核</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="eyebrow">SMARTSTOCKAI 2.0 · RESEARCH ONLY</div><h1>R1.16 每日資產曲線與報酬稽核</h1>
+<p>重現 R1.15 計算、修正基準期間比較，並揭露事件報酬資料無法支持的風險指標。</p></header>
+<main>
+<section class="panel"><h2>研究規則與重要限制</h2>
+<ul>
+<li>事件策略使用 R1.10 的 top5_net_return，於事件出場日一次入帳；事件內沒有每日股票組合價格。</li>
+<li>所有事件策略使用相同事件研究區間：第一筆事件進場日至最後一筆事件出場日。</li>
+<li>「空手持有 TAIEX」只在策略空手日套用大盤每日收盤報酬；事件期間套用事件整段報酬。</li>
+<li>另列完整 CSV 期間的 TAIEX 買進持有基準，不與事件區間基準混為一談。</li>
+<li>事件策略的最大回撤只屬「可觀測事件階梯回撤」；無法計算事件內真實最大回撤。</li>
+</ul>
+<div class="warning">注意：這是歷史資料稽核，不是可執行投資績效。未計交易成本、滑價、稅費、股息、融資及資金限制。</div>
+</section>
+<section class="panel"><h2>1. 匯入 R1.10 原始事件 CSV</h2>
+<input id="events" type="file" accept=".csv,text/csv"><button id="loadEvents">讀取所選 R1.10 CSV</button><p id="eventStatus" class="status">尚未匯入</p></section>
+<section class="panel"><h2>2. 匯入 TAIEX 每日收盤 CSV</h2>
+<input id="index" type="file" accept=".csv,text/csv"><button id="loadIndex">讀取所選 TAIEX CSV</button><p class="hint">使用 SmartStockAI2_TAIEX_Daily_36M_Clean.csv；欄位需含 date 與 close。</p><p id="indexStatus" class="status">尚未匯入</p></section>
+<section class="panel"><h2>3. 模擬設定</h2><label>起始資金（元） <input id="capital" type="number" min="1" value="100000"></label><button id="run" disabled>執行 R1.16 稽核</button><p id="runStatus" class="status"></p></section>
+<section class="panel" id="results" hidden><h2>資料品質與期間</h2><div id="quality" class="metricbox"></div>
+<h2>策略結果比較</h2><div class="tablewrap"><table id="summary"></table></div>
+<h2>基準期間核對</h2><div id="benchmark" class="metricbox"></div>
+<h2>最大回撤可觀測性</h2><div id="ddnote" class="warning"></div>
+<h2>事件階梯資產曲線</h2><canvas id="chart" height="280"></canvas><p class="hint">曲線在事件出場日才更新事件報酬；事件期間的每日股票組合價格未知，圖形不是每日真實淨值。</p>
+<h2>逐筆事件與資產接續</h2><div class="tablewrap"><table id="details"></table></div>
+<button id="download">下載 R1.16 稽核 CSV</button></section>
+<footer>SmartStockAI 2.0｜獨立研究模組｜不連線券商、不修改原始資料庫</footer>
+</main><script src="app.js"></script></body></html>
